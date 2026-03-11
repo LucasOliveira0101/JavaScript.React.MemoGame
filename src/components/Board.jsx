@@ -1,7 +1,7 @@
 import React, { use, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Card } from "./Card"
 
-export function Board() {
+export function Board({ themeDark }) {
 	const [ restarted, restart ] = useState([0])
 	const icons = useMemo(() => [
 		"🧠", "💻", "⚡", "🚀", "💰", "📊", "🧩", "🎯", "🔥", "🌟",
@@ -86,30 +86,30 @@ export function Board() {
 	}, [restarted])
 
 	return (
-		<div style={style}>
-			<button ref={restartButton} style={styleResetButton} onClick={() => restart(Math.random())}>Recomeçar</button>
+		<div style={style(themeDark)}>
+			<button ref={restartButton} style={styleResetButton(themeDark)} onClick={() => restart(Math.random())}>Recomeçar</button>
 			{cards.map((card, index) => (
-				<Card key={index} card={card} onClick={onClick} />
+				<Card key={index} card={card} onClick={onClick} themeDark={themeDark} />
 			))}
 		</div>
 	)
 }
 
-const style = {
-    backgroundColor: "#2f2f2f",
+const style = themeDark => ({
+    backgroundColor: themeDark ? "#2f2f2f" : "#d0d0d0",
     flexGrow: 1,
 	display: "grid",
 	gridTemplateColumns: "repeat(4, 1fr)",
 	gridTemplateRows: "repeat(4, 1fr)",
 	gap: "1em",
 	padding: "1em",
-}
+})
 
-const styleResetButton = {
+const styleResetButton = themeDark => ({
 	position: "absolute",
 	top: "1em",
 	right: "1em",
 	padding: "1em",
 	borderRadius: "8px",
 	pointer: "cursor",
-}
+})
